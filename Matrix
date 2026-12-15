@@ -1,0 +1,107 @@
+import java.util.Scanner; 
+
+public class Matrix {
+
+    public static void main(String[] args) {
+
+        // to read user input
+        Scanner sc = new Scanner(System.in);
+
+        // to store the user's answer
+        char again;
+
+        // to store 9 numbers in 3 rows and 3 columns
+        int m[][] = new int[3][3];
+
+        // to store the sum of each row and column
+        int[] r = new int[3];
+        int[] c = new int[3];
+
+        // do while loop allows the program to repeat
+        do {
+
+        
+            System.out.println("Enter 9 elements:");
+
+            // outer loop controls the rows
+            for (int i = 0; i < 3; i++) {
+
+                // inner loop controls the columns
+                for (int j = 0; j < 3; j++) {
+
+                    // to store the number of what user's entered
+                    int n;
+
+        
+                    System.out.print("Enter number: ");
+                    n = sc.nextInt();
+
+                    // to check if the number is less than 9 or greater than 10
+                    if (n < 9 || n > 10) {
+
+                        // Stores the number in the 2D array
+                        m[i][j] = n;
+
+                        // adds the number to its corresponding row sum
+                        r[i] += n;
+
+                        // adds the number to its corresponding column sum
+                        c[j] += n;
+                    }
+                }
+            }
+
+        
+            System.out.println("\nColumn Sum:");
+
+            
+            System.out.println("\t\t\tRow Sum:");
+
+            // display the numbers and their row sums
+            for (int i = 0; i < 3; i++) {
+
+                // displays all elements in each row
+                for (int j = 0; j < 3; j++) {
+                    System.out.print(m[i][j] + "\t");
+                }
+
+            // display total sum of each row
+                System.out.println("| " + r[i]);
+            }
+
+            
+            System.out.println("\nColumn Sum:");
+
+            // display the sum of each column
+            for (int j = 0; j < 3; j++) {
+                System.out.print(c[j] + "\t");
+            }
+
+            // calculating the sum of the first diagonal
+            int d1 = m[0][0] + m[1][1] + m[2][2];
+
+            // calculating the sum of the second diagonal
+            int d2 = m[0][2] + m[1][1] + m[2][0];
+
+            
+            System.out.print("\n\nDiagonal Sum 1: " + d1);
+
+            System.out.print("\n\nDiagonal Sum 2: " + d2);
+
+            // Asks the user if they want to repeat
+            System.out.print("\nTry Again [y/n]: ");
+            again = sc.next().charAt(0);
+
+        // it will repeat if the user enters y or Y
+        } while (again == 'y' || again == 'Y');
+
+    
+        System.out.println("Program Ended.");
+
+        sc.close();
+    }
+}
+ 
+ 
+ 
+ 
